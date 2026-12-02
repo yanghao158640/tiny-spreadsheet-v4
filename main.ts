@@ -7,11 +7,11 @@ df=(y,m,d,e,k)=>{y-=m<3;e=F(y/400);k=y-e*400;return e*146097+k*365+F(k/4)-F(k/10
 rf=(u,m)=>{m=u.match(/^\$?([A-Z])\$?(\d+)$/);return m&&m[2]>0&&m[2]<1000?+m[2]*26+m[1].charCodeAt()-65:-1};pe=(mp,l,c,q,t,u,a,e,g,y,x,r)=>{q=pk();if(q=='-'|q=='+'){p++;
 l=q=='-'?[1,0,pe(7)]:[13,pe(7)]}else{t=T[p++];if(t=='('){l=pe(1);p++}else if(t[0]=='"')l=t.slice(1,-1).replace(/""/g,'"');else if(+t==t)l=+t;else{u=U(t);if(pk()=='('){p++;
 for(a=[];(q=pk())!=')';){a.push(q==','?null:pe(1));if(pk()!=',')break;p++}p++;l=[18+FN.indexOf(u),...a]}else if(u==Y|u==N)l=u==Y;else{x=rf(u);if(x>=0){c=x%26;
-r=F(x/26);R.push(x);if(pk()==':'){p++;e=rf(U(T[p++]));if(e<0)l=[17];else{g=F(e/26);e%=26;if(c>e)[c,e]=[e,c];if(r>g)[r,g]=[g,r];for(y=r;y<=g;y++)for(x=c;x<=e;x++)R.push(y*26+x);
-l=[16,c,r,e,g]}}else l=[15,x]}else l=[17]}}}while(q=pk()){c=OPS.indexOf(q);q=+PR[c];if(c<0||q<mp)break;p++;l=c==12?[3,l,100]:[c,l,pe(q+1)]}return l};ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;
-t=n[0];if(t<12){a=ev(n[1]);if(t>4)return t==5?tt(a)+tt(ev(n[2])):!!("251436"[t-6]>>cp(a,ev(n[2]))+1&1);a=tn(a);b=tn(ev(n[2]));if(t==3&&!b||t==4&&!a&&b<0)th(0);t==4&&!a&&!b&&th(5);
-x=[a+b,a-b,a*b,a/b,a**b][t];return x-x!==0?th(5):x}if(t==13)return ev(n[1]);if(t==15)return r?[1,1,[cv(n[1])]]:gv(cv(n[1]));if(t==16){r||th(1);v=[];for(a=n[2];a<=n[4];
-a++)for(b=n[1];b<=n[3];b++)v.push(cv(a*26+b));return[n[3]-n[1]+1,n[4]-n[2]+1,v]}t==17&&th(3);f=t-18;j=n.length-1;if(j<+MN[f]||j>(x=+MX[f])&&x<9)th(1);q=i=>ev(n[i+1]);
+r=F(x/26);R.push(x);if(pk()==':'){p++;e=rf(U(T[p++]));if(e<0)l=[17];else{g=F(e/26);e%=26;c>e&&(x=c,c=e,e=x);r>g&&(x=r,r=g,g=x);for(y=r;y<=g;y++)for(x=c;x<=e;x++)R.push(y*26+x);
+l=[16,c,r,e,g]}}else l=[15,x]}else l=[17]}}}while(q=pk()){q=+PR[c=OPS.indexOf(q)];if(c<0||q<mp)break;p++;l=c==12?[3,l,100]:[c,l,pe(q+1)]}return l};ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;
+t=n[0];if(t<12){a=ev(n[1]);if(t>4)return t==5?tt(a)+tt(ev(n[2])):!!("251436"[t-6]>>cp(a,ev(n[2]))+1&1);a=tn(a);b=tn(ev(n[2]));t==3&&!b||t==4&&!a&&b<0?th(0):0;t==4&&!a&&!b&&th(5);
+return(x=[a+b,a-b,a*b,a/b,a**b][t])-x!==0?th(5):x}if(t==13)return ev(n[1]);if(t==15)return(v=cv(n[1]),r?[1,1,[v]]:gv(v));if(t==16){r||th(1);v=[];for(a=n[2];a<=n[4];
+a++)for(b=n[1];b<=n[3];b++)v.push(cv(a*26+b));return[n[3]-n[1]+1,n[4]-n[2]+1,v]}t==17&&th(3);f=t-18;j=n.length-1;j<+MN[f]||j>(x=+MX[f])&&x<9?th(1):0;q=i=>ev(n[i+1]);
 y=i=>Math.trunc(tn(q(i)));if(f<6){s=0;c=0;u=1/0;e=-1/0;g='';d=v=>{s+=v;c++;u=v<u?v:u;e=v>e?v:e};for(i=0;i<j;i++){try{x=ev(n[i+1],1)}catch(e){f==4||th(e);continue}
 r=ie(x);for(v of r?x[2]:[x])if(f==4){try{c+=r?!rk(v):v!=null&&(tn(v),1)}catch(e){}}else r&&ie(v)?th(v[0]):f==5?g+=tt(v):r?!rk(v)&&d(v):d(tn(v))}return f==4?c:f==5?g:f<2?(f&&!c?th(0):s-s!==0?th(5):f?s/c:s):c?f==2?u:e:0}
 if(f==6)return tb(q(0))?q(1):j>2?q(2):!1;if(f>6&&f<10){f!=8&&(v=q(0),v==null&&th(4));k=f==8?1:2;n[k]?.[0]>14&&n[k][0]<17||th(1);[w,h,z]=ev(n[k],1);if(f==8){r=y(1);c=j>2?y(2):1;
@@ -19,7 +19,7 @@ j<3&&h==1&&w>1&&(c=r,r=1);r<1|c<1?th(1):0;r>h|c>w?th(2):0;i=(r-1)*w+c-1}else{if(
 h>1&&w>1&&th(4)}i=-1;for(k=0;k<z.length;k+=f==7?w:1){s=z[k];if(rk(s)==rk(v)){a=cp(s,v);if(!t&&!a){i=k;break}if(t&&a*t>0)break;if(t)i=k}}i<0&&th(4);if(f==9)return i+1;
 i+=x-1}return gv(z[i])}if(f<13){s=tt(q(0));if(f==12)return s.length;c=j>1?y(1):1;c<0&&th(1);return f==10?s.slice(0,c):s.slice(-c||s.length)}if(f==13){x=y(0);a=y(1);
 b=y(2);x<1900|x>9999?th(5):0;t=x*12+a-1;s=df(F(t/12),t%12+1,b);return s>60&&s<V?s:th(5)}s=F(tn(q(0)));s>60&&s<V||th(5);a=1900+F(s/365.2425);while(df(a+1,1,1)<=s)a++;
-while(df(a,1,1)>s)a--;c=1;while(df(a,c+1,1)<=s)c++;return[a,c,s-df(a,c,1)+1][f-14]};for(id of s.readdirSync(I)){C={};FF=[];for(ln of s.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))ln&&([rs,c]=ln.split('\t'),cid=rs.slice(1)*26+rs.charCodeAt()-65,c[0]=='='?(T=c.slice(1).match(/<=|>=|<>|"(?:[^"]|"")*"|\d*\.?\d+(?:[eE][+-]?\d+)?|[\w$]+|\S/g)||[],R=[],p=0,C[cid]={a:pe(1),d:R}
+while(df(a,1,1)>s)a--;c=1;while(df(a,c+1,1)<=s)c++;return[a,c,s-df(a,c,1)+1][f-14]};for(id of s.readdirSync(I)){C={};FF=[];for(ln of s.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))ln&&([rs,c]=ln.split('\t'),cid=rf(rs),c[0]=='='?(T=c.slice(1).match(/<=|>=|<>|"(?:[^"]|"")*"|\d*\.?\d+(?:[eE][+-]?\d+)?|[\w$]+|\S/g)||[],R=[],p=0,C[cid]={a:pe(1),d:R}
 ,FF.push([cid,rs])):C[cid]={v:c[0]=="'"?c.slice(1):c==Y?!0:c==N?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c});for([k]of FF){st=[...C[k].d];sn={};while(st.length){x=st.pop();
 if(x==k){C[k].m=[6];break}C[x]&&'a'in C[x]&&!sn[x]&&(sn[x]=1,st.push(...C[x].d))}}out='';for([k,rs]of FF)out+=rs+'\t'+((v=cv(k),q=rk(v))==0?v+'':q==1?JSON.stringify(v):q==2?v?Y:N:v==null?'0':'#'+ER[v[0]])+'\n';
 w=O+'/'+id;s.mkdirSync(w,{recursive:true});s.writeFileSync(w+'/values.txt',out)}
