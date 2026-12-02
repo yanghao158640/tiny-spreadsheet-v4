@@ -9,7 +9,7 @@ ie=Array.isArray;
 rk=v=>"nsb".indexOf((typeof v)[0]);
 th=n=>{throw n};
 U=s=>s.toUpperCase();
-tn=(v,k,s)=>{k=rk(v);if(k!=1)return!k?v:k<0?0:+v;s=v.trim().match(/^[+-]?\d*\.?\d+([eE][+-]?\d+)?(%?)$/);if(!s)th(1);return parseFloat(s[0])/(s[2]?100:1)};
+tn=(v,k,s)=>{k=rk(v);if(k!=1)return!k?v:k<0?0:+v;s=v.trim().match(/^[+-]?\d*\.?\d+([eE][+-]?\d+)?(%?)$/);s||th(1);return parseFloat(s[0])/(s[2]?100:1)};
 tt=(v,k)=>{k=rk(v);return k==1?v:k<0?'':k==2?v?'TRUE':'FALSE':+v.toPrecision(15)+''};
 tb=(v,k,u)=>{k=rk(v);return k<0?!1:k==2?v:!k?!!v:(u=U(v))=='TRUE'?!0:u=='FALSE'?!1:th(1)};
 cp=(a,b,x,y)=>{x=rk(a);y=rk(b);return x<0&&y<0?0:(x<0&&(a=D[y],x=y),y<0&&(b=D[x],y=x),x!=y?x<y?-1:1:(x==1&&(a=a.toLowerCase(),b=b.toLowerCase()),(a>b)-(a<b)))};
@@ -37,8 +37,7 @@ pe=(mp,l,c,q,t,u,a,e,g,y,x,r)=>{q=pk();
  return l};
 ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;t=n[0];
  if(t<12){a=ev(n[1]);
-  if(t==5)return tt(a)+tt(ev(n[2]));
-  if(t>5)return!!("251436"[t-6]>>cp(a,ev(n[2]))+1&1);
+  if(t>4)return t==5?tt(a)+tt(ev(n[2])):!!("251436"[t-6]>>cp(a,ev(n[2]))+1&1);
   a=tn(a);b=tn(ev(n[2]));
   if(t==4&&!a){if(!b)th(5);if(b<0)th(0)}if(t==3&&!b)th(0);
   x=[a+b,a-b,a*b,a/b,a**b][t];return x-x!==0?th(5):x}
@@ -51,15 +50,12 @@ ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;t=n[0];
  q=i=>ev(n[i+1]);y=i=>Math.trunc(tn(q(i)));
  if(f<6){s=0;c=0;u=1/0;e=-1/0;g='';d=v=>{s+=v;c++;u=v<u?v:u;e=v>e?v:e};
   for(i=0;i<j;i++){try{x=ev(n[i+1],1)}catch(e){if(f==4)continue;throw e}
-   if(ie(x))for(v of x[2])f==4?c+=!rk(v):ie(v)?th(v[0]):f==5?g+=tt(v):!rk(v)&&d(v);
-   else if(f==4)try{x!=null&&(tn(x),c++)}catch(e){}
-   else f==5?g+=tt(x):d(tn(x))}
+   r=ie(x);for(v of r?x[2]:[x])f==4?try{c+=r?!rk(v):v!=null&&(tn(v),1)}catch(e){}:r&&ie(v)?th(v[0]):f==5?g+=tt(v):r?!rk(v)&&d(v):d(tn(v))}
   return f==4?c:f==5?g:f<2?(f&&!c?th(0):s-s!==0?th(5):f?s/c:s):c?f==2?u:e:0}
  if(f==6)return tb(q(0))?q(1):j>2?q(2):!1;
- if(f>6&&f<10){
-  if(f==8){if(!ir(n[1]))th(1);[w,h,z]=ev(n[1],1);r=y(1);c=j>2?y(2):1;j<3&&h==1&&w>1&&(c=r,r=1);if(r<1|c<1)th(1);if(r>h|c>w)th(2);i=(r-1)*w+c-1}
-  else{v=q(0);if(v==null)th(4);if(!ir(n[2]))th(1);[w,h,z]=ev(n[2],1);
-   if(f==7){x=y(2);t=j>3?tb(q(3))?1:0:1;if(x<1)th(1);if(x>w)th(2)}else{t=j>2?Math.sign(y(2)):1;if(h>1&&w>1)th(4)}
+ if(f>6&&f<10){if(f!=8){v=q(0);if(v==null)th(4)}k=f==8?1:2;if(!ir(n[k]))th(1);[w,h,z]=ev(n[k],1);
+  if(f==8){r=y(1);c=j>2?y(2):1;j<3&&h==1&&w>1&&(c=r,r=1);if(r<1|c<1)th(1);if(r>h|c>w)th(2);i=(r-1)*w+c-1}
+  else{if(f==7){x=y(2);t=j>3?tb(q(3))?1:0:1;if(x<1)th(1);if(x>w)th(2)}else{t=j>2?Math.sign(y(2)):1;if(h>1&&w>1)th(4)}
    i=-1;for(k=0;k<z.length;k+=f==7?w:1){s=z[k];if(rk(s)==rk(v)){a=cp(s,v);if(!t&&!a){i=k;break}if(t&&a*t>0)break;if(t)i=k}}
    if(i<0)th(4);if(f==9)return i+1;i+=x-1}
   return gv(z[i])}
@@ -67,9 +63,7 @@ ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;t=n[0];
  if(f==13){x=y(0);a=y(1);b=y(2);if(x<1900|x>9999)th(5);t=x*12+a-1;s=df(F(t/12),t%12+1,b);return s>60&&s<2958466?s:th(5)}
  s=F(tn(q(0)));if(!(s>60&&s<2958466))th(5);a=1900+F(s/365.2425);while(df(a+1,1,1)<=s)a++;while(df(a,1,1)>s)a--;c=1;while(df(a,c+1,1)<=s)c++;return[a,c,s-df(a,c,1)+1][f-14]};
 for(id of s.readdirSync(I)){C={};cyc={};FF=[];
- for(ln of s.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n')){if(!ln)continue;[rs,c]=ln.split('\t');cid=rs.slice(1)*26+rs.charCodeAt()-65;
-  if(c[0]=='='){T=c.slice(1).split(/\s*(<=|>=|<>|"(?:[^"]|"")*"|\d*\.?\d+(?:[eE][+-]?\d+)?|[\w$]+|.)\s*/).filter(x=>x);R=[];p=0;C[cid]={a:pe(1),d:R};FF.push([cid,rs])}
-  else C[cid]={v:c[0]=="'"?c.slice(1):c=='TRUE'?!0:c=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c}}
+ for(ln of s.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))ln&&([rs,c]=ln.split('\t'),cid=rs.slice(1)*26+rs.charCodeAt()-65,c[0]=='='?(T=c.slice(1).split(/\s*(<=|>=|<>|"(?:[^"]|"")*"|\d*\.?\d+(?:[eE][+-]?\d+)?|[\w$]+|.)\s*/).filter(x=>x),R=[],p=0,C[cid]={a:pe(1),d:R},FF.push([cid,rs])):C[cid]={v:c[0]=="'"?c.slice(1):c=='TRUE'?!0:c=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c});
  for([k]of FF){st=[...C[k].d];sn={};while(st.length){x=st.pop();if(x==k){cyc[k]=1;break}if(C[x]&&'a'in C[x]&&!sn[x]){sn[x]=1;st.push(...C[x].d)}}}
  out='';for([k,rs]of FF){v=cv(k);out+=rs+'\t'+((q=rk(v))==0?v+'':q==1?JSON.stringify(v):q==2?v?'TRUE':'FALSE':v==null?'0':'#'+ER[v[0]])+'\n'}
  w=O+'/'+id;s.mkdirSync(w,{recursive:true});s.writeFileSync(w+'/values.txt',out)}
