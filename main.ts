@@ -2,7 +2,7 @@ const fs=require('fs');
 let I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output';
 let ER="#DIV/0! #VALUE! #REF! #NAME? #N/A #NUM! #CIRC!".split(' ');
 let FN="SUM AVERAGE MIN MAX COUNT IF VLOOKUP INDEX MATCH CONCAT LEFT RIGHT LEN DATE YEAR MONTH DAY".split(' ');
-let MN="1111123221113111",MX="999993433922213111";
+let MN="11111232211113111",MX="99999343392213111";
 let OPS=['+','-','*','/','^','&','=','<>','<','>','<=','>='],PR=[3,3,4,4,5,2,1,1,1,1,1,1];
 let F=Math.floor,TR=Math.trunc;
 let C,T,p,R,cyc;
@@ -45,7 +45,7 @@ let ev=(n,r)=>{let t=n[0];
  if(t==6){if(n[1]==1)return ev(n[2]);let x=tn(ev(n[2]));x=n[1]==2?x/100:-x;if(!isFinite(x))throw 5;return x}
  if(t==7){let c=n[1],a,b,x;
   if(c==5)return tt(ev(n[2]))+tt(ev(n[3]));
-  if(c>=6){a=ev(n[2]);b=ev(n[3]);x=cmp(a,b);return!!([2,5,4,1,6,3][c-6]>>x+1&1)}
+  if(c>=6){a=ev(n[2]);b=ev(n[3]);x=cmp(a,b);return!!([2,5,1,4,3,6][c-6]>>x+1&1)}
   a=tn(ev(n[2]));b=tn(ev(n[3]));
   if(c==3){if(!b)throw 0;x=a/b}
   else if(c==4){if(!a){if(!b)throw 5;if(b<0)throw 0;return 0}x=Math.pow(a,b)}
