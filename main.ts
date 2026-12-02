@@ -16,8 +16,8 @@ r=ie(x);for(v of r?x[2]:[x])if(f==4){try{c+=r?!rk(v):v!=null&&(tn(v),1)}catch(e)
 if(f==6)return tb(q(0))?q(1):j>2?q(2):!1;if(f>6&&f<10){f!=8&&(v=q(0),v==null&&th(4));k=f==8?1:2;n[k]?.[0]>14&&n[k][0]<17||th(1);[w,h,z]=ev(n[k],1);if(f==8){r=y(1);c=j>2?y(2):1;
 j<3&&h==1&&w>1&&(c=r,r=1);r<1|c<1?th(1):r>h|c>w?th(2):0;i=(r-1)*w+c-1}else{if(f==7){x=y(2);t=j>3?tb(q(3))?1:0:1;x<1&&th(1);x>w&&th(2)}else{t=j>2?Math.sign(y(2)):1;
 h>1&&w>1&&th(4)}i=-1;for(k=0;k<z.length;k+=f==7?w:1){s=z[k];if(rk(s)==rk(v)){a=cp(s,v);if(!t&&!a){i=k;break}if(t&&a*t>0)break;if(t)i=k}}i<0&&th(4);if(f==9)return i+1;
-i+=x-1}return gv(z[i])}if(f<13){s=tt(q(0));if(f==12)return s.length;c=j>1?y(1):1;c<0&&th(1);return f==10?s.slice(0,c):s.slice(-c||s.length)}if(f==13){x=y(0);a=y(1);
-b=y(2);x<1900|x>9999?th(5):0;t=x*12+a-1;s=df(F(t/12),t%12+1,b);return s>60&&s<V?s:th(5)}s=F(tn(q(0)));s>60&&s<V||th(5);a=1900+F(s/365.2425);while(df(a+1,1,1)<=s)a++;
+i+=x-1}return gv(z[i])}if(f<13){s=tt(q(0));return f==12?s.length:(c=j>1?y(1):1,c<0&&th(1),f==10?s.slice(0,c):s.slice(-c||s.length))}if(f==13){x=y(0);a=y(1);
+b=y(2);x<1900|x>9999?th(5):0;t=x*12+a-1;return(s=df(F(t/12),t%12+1,b))>60&&s<V?s:th(5)}s=F(tn(q(0)));s>60&&s<V||th(5);a=1900+F(s/365.2425);while(df(a+1,1,1)<=s)a++;
 while(df(a,1,1)>s)a--;c=1;while(df(a,c+1,1)<=s)c++;return[a,c,s-df(a,c,1)+1][f-14]};for(id of s.readdirSync(I)){C={};FF=[];for(ln of s.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))ln&&([rs,c]=ln.split('\t'),cid=rf(rs),c[0]=='='?(T=c.slice(1).match(/<=|>=|<>|"([^"]|"")*"|\d*\.?\d+([eE][+-]?\d+)?|[\w$]+|\S/g)||[],R=[],p=0,C[cid]={a:pe(1),d:R}
 ,FF.push([cid,rs])):C[cid]={v:c[0]=="'"?c.slice(1):c==Y?!0:c==N?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c});for([k]of FF){st=[...C[k].d];sn={};while(st.length){x=st.pop();
 if(x==k){C[k].m=[6];break}C[x]&&'a'in C[x]&&!sn[x]&&(sn[x]=1,st.push(...C[x].d))}}out='';for([k,rs]of FF)out+=rs+'\t'+((v=cv(k),q=rk(v))==0?v+'':q==1?JSON.stringify(v):q==2?v?Y:N:v==null?'0':'#'+ER[v[0]])+'\n';
