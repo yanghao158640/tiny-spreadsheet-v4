@@ -42,10 +42,10 @@ ev=(n,r,t,v,a,b,x,f,A,na,vv,vi,k,s,c,mn,mx,g,ad,w,h,cs,i)=>{if(!ie(n))return n;t
   if(t>5)return!!("251436"[t-6]>>cp(ev(n[1]),ev(n[2]))+1&1);
   a=tn(ev(n[1]));b=tn(ev(n[2]));
   if(t==3&&!b||t==4&&!a&&b<0)th(0);if(t==4&&!a&&!b)th(5);
-  x=[a+b,a-b,a*b,a/b,Math.pow(a,b)][t];if(x-x)th(5);return x}
+  x=[a+b,a-b,a*b,a/b,Math.pow(a,b)][t];if(x-x!==0)th(5);return x}
  if(t<15){
   if(t==13)return ev(n[1]);
-  x=tn(ev(n[1]));x=t==14?x/100:-x;if(x-x)th(5);return x}
+  x=tn(ev(n[1]));x=t==14?x/100:-x;if(x-x!==0)th(5);return x}
  if(t==15){v=cv(n[1]);return r?[1,1,[v]]:gv(v)}
  if(t==16){if(!r)th(1);v=[];for(a=n[2];a<=n[4];a++)for(b=n[1];b<=n[3];b++)v.push(cv(a*26+b));return[n[3]-n[1]+1,n[4]-n[2]+1,v]}
  if(t==17)th(3);
@@ -57,7 +57,7 @@ ev=(n,r,t,v,a,b,x,f,A,na,vv,vi,k,s,c,mn,mx,g,ad,w,h,cs,i)=>{if(!ie(n))return n;t
    if(ie(x))for(v of x[2])f==4?!rk(v)&&c++:ie(v)?th(v[0]):f==9?g+=tt(v):!rk(v)&&ad(v);
    else if(f==4){k=rk(x);try{if(k==1)tn(x);if(k>=0)c++}catch(e){}}
    else f==9?g+=tt(x):ad(tn(x))}
-  return f==4?c:f==9?g:f<2?(f&&!c?th(0):s-s?th(5):f?s/c:s):c?f==2?mn:mx:0}
+  return f==4?c:f==9?g:f<2?(f&&!c?th(0):s-s!==0?th(5):f?s/c:s):c?f==2?mn:mx:0}
  if(f==5)return tb(vv(0))?vv(1):na>2?vv(2):!1;
  if(f>5&&f<9){
   if(f==7){if(!ir(A[0]))th(1);[w,h,cs]=ev(A[0],1);r=vi(1);c=na>2?vi(2):1;if(na<3&&h==1&&w>1){c=r;r=1}if(r<1||c<1)th(1);if(r>h||c>w)th(2);return gv(cs[(r-1)*w+c-1])}
