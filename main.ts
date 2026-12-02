@@ -50,7 +50,7 @@ ev=(n,r,t,v,a,b,x,f,j,q,y,k,s,c,u,e,g,d,w,h,z,i)=>{if(!ie(n))return n;t=n[0];
  q=i=>ev(n[i+1]);y=i=>Math.trunc(tn(q(i)));
  if(f<6){s=0;c=0;u=1/0;e=-1/0;g='';d=v=>{s+=v;c++;u=v<u?v:u;e=v>e?v:e};
   for(i=0;i<j;i++){try{x=ev(n[i+1],1)}catch(e){if(f==4)continue;throw e}
-   r=ie(x);for(v of r?x[2]:[x])f==4?try{c+=r?!rk(v):v!=null&&(tn(v),1)}catch(e){}:r&&ie(v)?th(v[0]):f==5?g+=tt(v):r?!rk(v)&&d(v):d(tn(v))}
+   r=ie(x);for(v of r?x[2]:[x])if(f==4){try{c+=r?!rk(v):v!=null&&(tn(v),1)}catch(e){}}else r&&ie(v)?th(v[0]):f==5?g+=tt(v):r?!rk(v)&&d(v):d(tn(v))}
   return f==4?c:f==5?g:f<2?(f&&!c?th(0):s-s!==0?th(5):f?s/c:s):c?f==2?u:e:0}
  if(f==6)return tb(q(0))?q(1):j>2?q(2):!1;
  if(f>6&&f<10){if(f!=8){v=q(0);if(v==null)th(4)}k=f==8?1:2;if(!ir(n[k]))th(1);[w,h,z]=ev(n[k],1);
