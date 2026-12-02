@@ -36,7 +36,7 @@ pm=(t,u,A,f,q,c,r,c2,r2,y,x,m)=>{t=T[p++];
   return[15,r*26+c]}
  return[17]};
 tk=s=>{T=s.split(/\s*(<=|>=|<>|"(?:[^"]|"")*"|\d*\.?\d+(?:[eE][+-]?\d+)?|[\w$]+|.)\s*/).filter(x=>x)};
-ev=(n,r,t,v,a,b,x,f,A,na,vv,vi,k,s,c,mn,mx,g,ad,w,h,cs,i,z)=>{if(!ie(n))return n;t=n[0];
+ev=(n,r,t,v,a,b,x,f,A,na,vv,vi,k,s,c,mn,mx,g,ad,w,h,cs,i)=>{if(!ie(n))return n;t=n[0];
  if(t<12){
   if(t==5)return tt(ev(n[1]))+tt(ev(n[2]));
   if(t>5)return!!("251436"[t-6]>>cp(ev(n[1]),ev(n[2]))+1&1);
@@ -52,12 +52,11 @@ ev=(n,r,t,v,a,b,x,f,A,na,vv,vi,k,s,c,mn,mx,g,ad,w,h,cs,i,z)=>{if(!ie(n))return n
  f=t-18;A=n.slice(1);na=A.length;
  if(na<+MN[f]||na>(x=+MX[f])&&x<9)th(1);
  vv=i=>ev(A[i]);vi=i=>ti(vv(i));
- if(f<5||f==9){s=0;c=0;mn=1/0;mx=-1/0;g='';ad=v=>{s+=v;c++;mn=v<mn?v:mn;mx=v>mx?v:mx};z=[];
-  for(i=0;i<na;i++){try{x=ev(A[i],1)}catch(e){if(f==4)continue;throw e}if(ie(x))for(v of x[2])z.push([v,1]);else z.push([x,0])}
-  for([v,r]of z){
-   if(f==4){if(r){if(!rk(v))c++}else{k=rk(v);try{if(k==1)tn(v);if(k>=0)c++}catch(e){}}}
-   else if(r){if(ie(v))th(v[0]);if(f==9)g+=tt(v);else if(!rk(v))ad(v)}
-   else if(f==9)g+=tt(v);else ad(tn(v))}
+ if(f<5||f==9){s=0;c=0;mn=1/0;mx=-1/0;g='';ad=v=>{s+=v;c++;mn=v<mn?v:mn;mx=v>mx?v:mx};
+  for(i=0;i<na;i++){try{x=ev(A[i],1)}catch(e){if(f==4)continue;throw e}
+   if(ie(x))for(v of x[2])f==4?!rk(v)&&c++:ie(v)?th(v[0]):f==9?g+=tt(v):!rk(v)&&ad(v);
+   else if(f==4){k=rk(x);try{if(k==1)tn(x);if(k>=0)c++}catch(e){}}
+   else f==9?g+=tt(x):ad(tn(x))}
   return f==4?c:f==9?g:f<2?(f&&!c?th(0):s-s?th(5):f?s/c:s):c?f==2?mn:mx:0}
  if(f==5)return tb(vv(0))?vv(1):na>2?vv(2):!1;
  if(f>5&&f<9){
